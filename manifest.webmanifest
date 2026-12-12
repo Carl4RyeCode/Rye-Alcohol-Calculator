@@ -1,0 +1,45 @@
+{
+  "name": "Alkoholilaskuri",
+  "short_name": "Alkolaskuri",
+  "lang": "fi",
+  "description": "Areometrilukeman korjaus, laimennus ja alkoholi-vesiseosten sekoitus (OIML R22). Suomi, svenska, English.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a2540",
+  "theme_color": "#0a2540",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Sekoitus",
+      "url": "./index.html#sekoitus"
+    },
+    {
+      "name": "Tarkastus",
+      "url": "./index.html#tarkastus"
+    },
+    {
+      "name": "Laimennus",
+      "url": "./index.html#laimennus"
+    }
+  ]
+}
