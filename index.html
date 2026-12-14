@@ -38,7 +38,7 @@ header p{color:var(--soft);margin:6px 0 18px;max-width:62ch}
 nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
 nav a{flex:none;padding:12px 16px;min-height:44px;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
 nav a[aria-current]{color:#fff;border-color:var(--pink)}
-@media(max-width:420px){nav a{padding:12px 10px}}
+@media(max-width:420px){nav{gap:0}nav a{flex:1 1 auto;text-align:center;padding:12px 3px;font-size:14.5px}}
 @media(display-mode:standalone){header p{display:none}header h1{font-size:28px}.top{margin-bottom:10px}}
 </style>
 <header class="wrap">
@@ -49,6 +49,7 @@ nav a[aria-current]{color:#fff;border-color:var(--pink)}
     <a href="#sekoitus" data-t="tabMix">Sekoitus</a>
     <a href="#tarkastus" data-t="tabVf">Tarkastus</a>
     <a href="#laimennus" data-t="tabRd">Laimennus</a>
+    <a href="#sokeri" data-t="tabSg">Sokeri</a>
     <a href="#ohje" data-t="tabHelp">Ohje</a>
   </nav>
 </header>
@@ -146,6 +147,22 @@ section[data-v]{display:none}section[data-v].on{display:block}
 </section>
 
 <style>
+.guide{margin-top:24px}.guide ol,.guide ul{padding-inline-start:1.3em}.guide li{margin:6px 0;color:#dfe9f4}.guide h3{font-size:18px;font-weight:600;color:var(--sky);margin:18px 0 6px}
+.guide summary{cursor:pointer;font-size:20px;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<section data-v="sokeri">
+  <div class="grid">
+    <div class="card">
+      <h2 data-t="sgTitle">Sokerin määritys</h2>
+      <div class="seg" id="sgMode"><button data-m="dist" data-t="sgModeDist">Tuote ja tisle</button><button data-m="res" data-t="sgModeRes">Tislausjäännös</button></div>
+      <div id="sgIn"></div>
+    </div>
+    <div class="card res" id="sgRes" aria-live="polite"></div>
+  </div>
+  <details class="card guide" id="sgGuideBox" open><summary data-t="sgGuideTitle">Työohje</summary><div id="sgGuide"></div></details>
+</section>
+
+<style>
 .doc{max-width:760px}.doc h2{font-size:32px;margin:0 0 12px}.doc h3{font-size:20px;font-weight:600;color:var(--sky);margin:24px 0 6px}
 .doc p,.doc li{color:#dfe9f4}
 .ver{font-size:13px;color:var(--soft);margin-top:24px}
@@ -168,7 +185,7 @@ main{padding-bottom:96px}}
 
 <script>
 {
-const APP_VERSION='2026-12-12g';
+const APP_VERSION='2026-12-14h';
 // ---------- OIML R22 ----------
 const A=[9.982012300e2,-1.929769495e2,3.891238958e2,-1.668103923e3,1.352215441e4,-8.829278388e4,3.062874042e5,-6.138381234e5,7.470172998e5,-5.478461354e5,2.234460334e5,-3.903285426e4];
 const B=[-2.0618513e-1,-5.2682542e-3,3.6130013e-5,-3.8957702e-7,7.1693540e-9,-9.9739231e-11];
@@ -246,7 +263,7 @@ fi:{
  inputs:'Syötteet',rawOpt:'Raaka-ainemäärä (valinnainen)',meter20:'Mittarin lukema 20 °C',temp:'Lämpötila',sugarLong:'Sokeripitoisuus, enintään 60 (jos tunnetaan)',
  elNote:'Elektroninen tiheysmittari (esim. Anton Paar DMA 35) antaa vahvuuden suoraan 20 °C:ssa. Lämpötilaa käytetään vain litrojen korjaamiseen 20 °C:een.',
  elNoteKg:'Elektroninen tiheysmittari (esim. Anton Paar DMA 35) antaa vahvuuden suoraan 20 °C:ssa, ja punnitussa määrässä lämpötilaa ei tarvita.',
- kgWater:'kg vettä',eMaxV:m=>`Vahvuus voi olla enintään ${m} % vol.`,eMaxTrue:(v,m)=>`Lukema vastaa ${v} % vol 20 °C:ssa, mutta vahvuus voi olla enintään ${m} % vol. Tarkista lukema ja lämpötila.`,eMaxComp:(i,v,m)=>`Komponentin ${i} vahvuus ${v} % vol 20 °C:ssa on yli ${m} % vol. Tarkista lukema ja lämpötila.`,eField:'Tarkista arvo.',eReq:l=>`${l}: täytä kenttä.`,eNumber:l=>`${l}: anna luku (desimaalierottimena pilkku tai piste).`,eRangeV:'Vahvuuden pitää olla 0–100 % vol.',eQtyPos:'Määrän pitää olla suurempi kuin nolla.',eTempRange:'Lämpötilan pitää olla −20…40 °C (OIML R22 -kaavan voimassaoloalue).',eTempComp:i=>`Komponentin ${i} lämpötilan pitää olla −20…40 °C (OIML R22 -kaavan voimassaoloalue).`,waterAsL:(l,t)=>`${l} l, vesi ${t} °C`,kWaterL:'Vettä (litroina)',rdTempW:w=>`Vesi ${w} °C:ssa.`,
+ kgWater:'kg vettä',sgHintRes:'Väkevässä ja makeassa tuotteessa Tabarién kaava voi aliarvioida sokeria muutamalla prosentilla. Tarkempi tulos saadaan mittaamalla tislausjäännös (tila Tislausjäännös).',tabSg:'Sokeri',sgTitle:'Sokerin määritys',sgModeDist:'Tuote ja tisle',sgModeRes:'Tislausjäännös',sgGuideTitle:'Työohje',sgProdAs:'Tuotteen lukema',sgPUv:'DMA % vol (alkoholitila)',sgPUd:'Tiheys 20 °C',sgRUbx:'°Brix',sgProdV:'Tuotteen lukema (näennäinen)',sgProdD:'Tuotteen tiheys 20 °C',sgDist:'Tisleen vahvuus 20 °C',sgNoteV:'Mittaa tuote DMA 35:n alkoholitilassa ennen tislausta. Sokerin takia lukema on pienempi kuin todellinen vahvuus; ero kertoo sokerin määrän. Alkoholitila toimii vain, kun tuote on vettä kevyempää (esim. 25 %: alle noin 80 g/l, 40 %: alle noin 130 g/l sokeria). Likööreissä käytä tiheyttä.',sgEZero:'Alkoholitilan lukema on nolla: tuote on vettä raskaampaa, joten mittari ei voi näyttää vahvuutta. Mittaa tuotteen tiheys 20 °C:ssa ja valitse Tiheys 20 °C.',sgNoteD:'Anna tuotteen tiheys 20 °C:ssa (g/cm³ tai kg/m³). Tiheystilassa näytteen on oltava 20 °C:ssa.',sgResAs:'Jäännöksen mittaus',sgResBx:'Jäännöksen sokeripitoisuus',sgResD:'Jäännöksen tiheys 20 °C',sgNoteRes:'Jäännös täytetään vedellä takaisin näytteen alkuperäiseen tilavuuteen ennen mittausta.',sgEDens:'Anna tiheys väliltä 0,8–1,4 g/cm³ (tai 800–1400 kg/m³).',sgENeg:'Tuotteen tiheys on pienempi kuin samanvahvuisen alkoholi-vesiseoksen. Tarkista lukemat: tuotteen lukema ei voi olla suurempi kuin tisleen vahvuus.',sgEBx:'Anna °Brix väliltä 0–60.',sgEHigh:'Tiheys on yli taulukon rajan (1,20). Laimenna jäännös vedellä ja kerro tulos laimennussuhteella.',sgUnit:'g/l sokeria',kSgDr:'Jäännöksen suhteellinen tiheys',kSgTrue:'Todellinen vahvuus',kSgApp:'Näennäinen vahvuus',kSgObs:'Sokerin vaikutus lukemaan',kSgBx:'Jäännös °Brix',sgResNote:'Kokonaiskuiva-aine sakkaroosina (OIV-MA-BS-10). Sisältää kaikki liuenneet aineet: sokerin lisäksi uutteet, värin ja hapot. DMA 35:n tarkkuus ±0,001 g/cm³ vastaa noin ±2,6 g/l.',eMaxV:m=>`Vahvuus voi olla enintään ${m} % vol.`,eMaxTrue:(v,m)=>`Lukema vastaa ${v} % vol 20 °C:ssa, mutta vahvuus voi olla enintään ${m} % vol. Tarkista lukema ja lämpötila.`,eMaxComp:(i,v,m)=>`Komponentin ${i} vahvuus ${v} % vol 20 °C:ssa on yli ${m} % vol. Tarkista lukema ja lämpötila.`,eField:'Tarkista arvo.',eReq:l=>`${l}: täytä kenttä.`,eNumber:l=>`${l}: anna luku (desimaalierottimena pilkku tai piste).`,eRangeV:'Vahvuuden pitää olla 0–100 % vol.',eQtyPos:'Määrän pitää olla suurempi kuin nolla.',eTempRange:'Lämpötilan pitää olla −20…40 °C (OIML R22 -kaavan voimassaoloalue).',eTempComp:i=>`Komponentin ${i} lämpötilan pitää olla −20…40 °C (OIML R22 -kaavan voimassaoloalue).`,waterAsL:(l,t)=>`${l} l, vesi ${t} °C`,kWaterL:'Vettä (litroina)',rdTempW:w=>`Vesi ${w} °C:ssa.`,
  eFillVf:'Täytä määrä, vahvuus ja lämpötila.',
  eVfSugarMax:m=>`Sokeripitoisuus voi olla enintään ${m} g/l. Suuremmilla pitoisuuksilla mittarilukemaa ei voi luotettavasti korjata: määritä vahvuus tislaamalla.`,
  eVfMismatch:'Lukema ja sokeripitoisuus eivät sovi yhteen: sokerin pitäisi nostaa tiheys veden tiheyttä suuremmaksi.',
@@ -296,7 +313,7 @@ sv:{
  inputs:'Indata',rawOpt:'Råvarumängd (valfri)',meter20:'Instrumentets avläsning vid 20 °C',temp:'Temperatur',sugarLong:'Sockerhalt, max 60 (om känd)',
  elNote:'En elektronisk densitetsmätare (t.ex. Anton Paar DMA 35) ger styrkan direkt vid 20 °C. Temperaturen används bara för att korrigera liter till 20 °C.',
  elNoteKg:'En elektronisk densitetsmätare (t.ex. Anton Paar DMA 35) ger styrkan direkt vid 20 °C, och för en vägd mängd behövs ingen temperatur.',
- kgWater:'kg vatten',eMaxV:m=>`Styrkan får vara högst ${m} % vol.`,eMaxTrue:(v,m)=>`Avläsningen motsvarar ${v} % vol vid 20 °C, men styrkan får vara högst ${m} % vol. Kontrollera avläsningen och temperaturen.`,eMaxComp:(i,v,m)=>`Styrkan för komponent ${i}, ${v} % vol vid 20 °C, är över ${m} % vol. Kontrollera avläsningen och temperaturen.`,eField:'Kontrollera värdet.',eReq:l=>`${l}: fyll i fältet.`,eNumber:l=>`${l}: ange ett tal (decimaltecken komma eller punkt).`,eRangeV:'Styrkan måste vara 0–100 % vol.',eQtyPos:'Mängden måste vara större än noll.',eTempRange:'Temperaturen måste vara −20…40 °C (giltighetsområdet för OIML R22-formeln).',eTempComp:i=>`Temperaturen för komponent ${i} måste vara −20…40 °C (giltighetsområdet för OIML R22-formeln).`,waterAsL:(l,t)=>`${l} l, vatten ${t} °C`,kWaterL:'Vatten (liter)',rdTempW:w=>`Vatten vid ${w} °C.`,
+ kgWater:'kg vatten',sgHintRes:'I en stark och söt produkt kan Tabariés formel underskatta sockret med några procent. Ett noggrannare resultat fås genom att mäta destillationsresten (läget Destillationsrest).',tabSg:'Socker',sgTitle:'Bestämning av socker',sgModeDist:'Produkt och destillat',sgModeRes:'Destillationsrest',sgGuideTitle:'Arbetsinstruktion',sgProdAs:'Produktens avläsning',sgPUv:'DMA % vol (alkoholläge)',sgPUd:'Densitet vid 20 °C',sgRUbx:'°Brix',sgProdV:'Produktens avläsning (skenbar)',sgProdD:'Produktens densitet vid 20 °C',sgDist:'Destillatets styrka vid 20 °C',sgNoteV:'Mät produkten i DMA 35:s alkoholläge före destillationen. På grund av sockret är avläsningen lägre än den verkliga styrkan; skillnaden visar sockermängden. Alkoholläget fungerar bara när produkten är lättare än vatten (t.ex. 25 %: under cirka 80 g/l, 40 %: under cirka 130 g/l socker). För likörer, använd densitet.',sgEZero:'Avläsningen i alkoholläget är noll: produkten är tyngre än vatten, så mätaren kan inte visa styrkan. Mät produktens densitet vid 20 °C och välj Densitet vid 20 °C.',sgNoteD:'Ange produktens densitet vid 20 °C (g/cm³ eller kg/m³). I densitetsläget måste provet hålla 20 °C.',sgResAs:'Mätning av resten',sgResBx:'Restens sockerhalt',sgResD:'Restens densitet vid 20 °C',sgNoteRes:'Resten fylls upp med vatten till provets ursprungliga volym före mätningen.',sgEDens:'Ange densitet mellan 0,8–1,4 g/cm³ (eller 800–1400 kg/m³).',sgENeg:'Produktens densitet är lägre än för en alkohol–vattenblandning med samma styrka. Kontrollera avläsningarna: produktens avläsning kan inte vara högre än destillatets styrka.',sgEBx:'Ange °Brix mellan 0–60.',sgEHigh:'Densiteten är över tabellens gräns (1,20). Späd resten med vatten och multiplicera resultatet med spädningsfaktorn.',sgUnit:'g/l socker',kSgDr:'Restens relativa densitet',kSgTrue:'Verklig styrka',kSgApp:'Skenbar styrka',kSgObs:'Sockrets inverkan på avläsningen',kSgBx:'Rest °Brix',sgResNote:'Totalt torrextrakt som sackaros (OIV-MA-BS-10). Omfattar alla lösta ämnen: utöver socker även extrakt, färg och syror. DMA 35:s noggrannhet ±0,001 g/cm³ motsvarar cirka ±2,6 g/l.',eMaxV:m=>`Styrkan får vara högst ${m} % vol.`,eMaxTrue:(v,m)=>`Avläsningen motsvarar ${v} % vol vid 20 °C, men styrkan får vara högst ${m} % vol. Kontrollera avläsningen och temperaturen.`,eMaxComp:(i,v,m)=>`Styrkan för komponent ${i}, ${v} % vol vid 20 °C, är över ${m} % vol. Kontrollera avläsningen och temperaturen.`,eField:'Kontrollera värdet.',eReq:l=>`${l}: fyll i fältet.`,eNumber:l=>`${l}: ange ett tal (decimaltecken komma eller punkt).`,eRangeV:'Styrkan måste vara 0–100 % vol.',eQtyPos:'Mängden måste vara större än noll.',eTempRange:'Temperaturen måste vara −20…40 °C (giltighetsområdet för OIML R22-formeln).',eTempComp:i=>`Temperaturen för komponent ${i} måste vara −20…40 °C (giltighetsområdet för OIML R22-formeln).`,waterAsL:(l,t)=>`${l} l, vatten ${t} °C`,kWaterL:'Vatten (liter)',rdTempW:w=>`Vatten vid ${w} °C.`,
  eFillVf:'Fyll i mängd, styrka och temperatur.',
  eVfSugarMax:m=>`Sockerhalten får vara högst ${m} g/l. Vid högre halter kan avläsningen inte korrigeras tillförlitligt: bestäm styrkan genom destillation.`,
  eVfMismatch:'Avläsningen och sockerhalten stämmer inte överens: sockret skulle ge högre densitet än vatten.',
@@ -346,7 +363,7 @@ en:{
  inputs:'Inputs',rawOpt:'Raw material amount (optional)',meter20:'Meter reading at 20 °C',temp:'Temperature',sugarLong:'Sugar content, max 60 (if known)',
  elNote:'An electronic density meter (e.g. Anton Paar DMA 35) gives the strength directly at 20 °C. The temperature is only used to correct litres to 20 °C.',
  elNoteKg:'An electronic density meter (e.g. Anton Paar DMA 35) gives the strength directly at 20 °C, and a weighed quantity needs no temperature.',
- kgWater:'kg water',eMaxV:m=>`Strength can be at most ${m} % vol.`,eMaxTrue:(v,m)=>`The reading corresponds to ${v} % vol at 20 °C, but strength can be at most ${m} % vol. Check the reading and the temperature.`,eMaxComp:(i,v,m)=>`The strength of component ${i}, ${v} % vol at 20 °C, is over ${m} % vol. Check the reading and the temperature.`,eField:'Check the value.',eReq:l=>`${l}: fill in this field.`,eNumber:l=>`${l}: enter a number (comma or point as decimal separator).`,eRangeV:'Strength must be 0–100 % vol.',eQtyPos:'Quantity must be greater than zero.',eTempRange:'Temperature must be −20…40 °C (the valid range of the OIML R22 formula).',eTempComp:i=>`The temperature of component ${i} must be −20…40 °C (the valid range of the OIML R22 formula).`,waterAsL:(l,t)=>`${l} l, water at ${t} °C`,kWaterL:'Water (litres)',rdTempW:w=>`Water at ${w} °C.`,
+ kgWater:'kg water',sgHintRes:'In a strong and sweet product Tabarié\'s formula can underestimate the sugar by a few percent. Measuring the distillation residue (Distillation residue mode) gives a more accurate result.',tabSg:'Sugar',sgTitle:'Sugar determination',sgModeDist:'Product and distillate',sgModeRes:'Distillation residue',sgGuideTitle:'Work instruction',sgProdAs:'Product reading',sgPUv:'DMA % vol (alcohol mode)',sgPUd:'Density at 20 °C',sgRUbx:'°Brix',sgProdV:'Product reading (apparent)',sgProdD:'Product density at 20 °C',sgDist:'Distillate strength at 20 °C',sgNoteV:'Measure the product in DMA 35 alcohol mode before distilling. Because of the sugar the reading is lower than the true strength; the difference shows the amount of sugar. Alcohol mode only works when the product is lighter than water (e.g. 25 %: below about 80 g/l, 40 %: below about 130 g/l sugar). For liqueurs, use density.',sgEZero:'The alcohol-mode reading is zero: the product is heavier than water, so the meter cannot show a strength. Measure the product density at 20 °C and choose Density at 20 °C.',sgNoteD:'Enter the product density at 20 °C (g/cm³ or kg/m³). In density mode the sample must be at 20 °C.',sgResAs:'Residue measured as',sgResBx:'Residue sugar content',sgResD:'Residue density at 20 °C',sgNoteRes:"The residue is made up with water to the sample's original volume before measuring.",sgEDens:'Enter a density of 0.8–1.4 g/cm³ (or 800–1400 kg/m³).',sgENeg:'The product density is lower than that of an alcohol–water mixture of the same strength. Check the readings: the product reading cannot be higher than the distillate strength.',sgEBx:'Enter °Brix between 0 and 60.',sgEHigh:'The density is above the table limit (1.20). Dilute the residue with water and multiply the result by the dilution factor.',sgUnit:'g/l sugar',kSgDr:'Residue relative density',kSgTrue:'True strength',kSgApp:'Apparent strength',kSgObs:'Effect of sugar on the reading',kSgBx:'Residue °Brix',sgResNote:'Total dry extract as sucrose (OIV-MA-BS-10). Includes all dissolved matter: besides sugar also extracts, colour and acids. DMA 35 accuracy of ±0.001 g/cm³ corresponds to about ±2.6 g/l.',eMaxV:m=>`Strength can be at most ${m} % vol.`,eMaxTrue:(v,m)=>`The reading corresponds to ${v} % vol at 20 °C, but strength can be at most ${m} % vol. Check the reading and the temperature.`,eMaxComp:(i,v,m)=>`The strength of component ${i}, ${v} % vol at 20 °C, is over ${m} % vol. Check the reading and the temperature.`,eField:'Check the value.',eReq:l=>`${l}: fill in this field.`,eNumber:l=>`${l}: enter a number (comma or point as decimal separator).`,eRangeV:'Strength must be 0–100 % vol.',eQtyPos:'Quantity must be greater than zero.',eTempRange:'Temperature must be −20…40 °C (the valid range of the OIML R22 formula).',eTempComp:i=>`The temperature of component ${i} must be −20…40 °C (the valid range of the OIML R22 formula).`,waterAsL:(l,t)=>`${l} l, water at ${t} °C`,kWaterL:'Water (litres)',rdTempW:w=>`Water at ${w} °C.`,
  eFillVf:'Fill in quantity, strength and temperature.',
  eVfSugarMax:m=>`Sugar content can be at most ${m} g/l. At higher contents the reading cannot be corrected reliably: determine the strength by distillation.`,
  eVfMismatch:'The reading and the sugar content do not match: the sugar would make the density higher than water.',
@@ -389,6 +406,8 @@ fi:`<h2>Ohje ja laskentaperusta</h2>
     <li>Sokeripitoisuus on rajattu enintään 60 g/l:aan. Suuremmilla pitoisuuksilla laskuri varoittaa eikä laske. Makeissa likööreissä todellinen vahvuus määritetään virallisesti tislaamalla.</li>
     <li>Makeutetun tuotteen laimennus vedellä: käytä Sekoitus-välilehden tilaa Laimennus vedellä.</li>
   </ul>
+  <h3>Sokerin määritys</h3>
+  <p>Sokeri-välilehti laskee tuotteen sokeripitoisuuden OIV-MA-BS-10-menetelmällä: tuote mitataan DMA 35:llä ennen tislausta ja tisle sen jälkeen, ja ero kertoo liuenneiden aineiden määrän sakkaroosina. Välilehdellä on vaiheittainen työohje.</p>
   <h3>Laimennus</h3>
   <p>Laskee tarvittavan vesimäärän tavoitevahvuuteen. Väkevän ja veden lämpötila huomioidaan mitattujen tilavuuksien korjauksessa.</p>
   <h3>Tarkistukset</h3>
@@ -422,6 +441,8 @@ sv:`<h2>Hjälp och beräkningsgrund</h2>
     <li>Sockerhalten är begränsad till högst 60 g/l. Vid högre halter varnar kalkylatorn och räknar inte. För söta likörer bestäms den verkliga styrkan officiellt genom destillation.</li>
     <li>Spädning av en sötad produkt: använd läget Spädning med vatten under fliken Blandning.</li>
   </ul>
+  <h3>Bestämning av socker</h3>
+  <p>Fliken Socker beräknar produktens sockerhalt med metoden OIV-MA-BS-10: produkten mäts med DMA 35 före destillationen och destillatet efteråt, och skillnaden visar mängden lösta ämnen som sackaros. Fliken har en arbetsinstruktion steg för steg.</p>
   <h3>Spädning</h3>
   <p>Beräknar mängden vatten som behövs för målstyrkan. Spritens och vattnets temperatur beaktas vid korrigeringen av uppmätta volymer.</p>
   <h3>Kontroller</h3>
@@ -455,6 +476,8 @@ en:`<h2>Help and calculation basis</h2>
     <li>Sugar content is limited to 60 g/l. Above that the calculator warns and does not calculate. For sweet liqueurs the true strength is officially determined by distillation.</li>
     <li>Diluting a sweetened product: use the Dilute with water mode on the Blending tab.</li>
   </ul>
+  <h3>Sugar determination</h3>
+  <p>The Sugar tab calculates the product's sugar content with method OIV-MA-BS-10: the product is measured with DMA 35 before distillation and the distillate afterwards, and the difference shows the dissolved matter as sucrose. The tab includes a step-by-step work instruction.</p>
   <h3>Dilution</h3>
   <p>Calculates the amount of water needed for the target strength. The temperatures of the spirit and the water are taken into account when correcting measured volumes.</p>
   <h3>Checks</h3>
@@ -466,6 +489,9 @@ en:`<h2>Help and calculation basis</h2>
   <h3>Limitations</h3>
   <p>The thermal expansion coefficients of the alcoholometer glass (26.4·10⁻⁶ 1/K) and of the tank (35·10⁻⁶ 1/K) are fitted to Calco's results. The surface tension correction is not modelled separately; the glass coefficient covers its effect in the tested range (20–96 %, 5–30 °C). The results are intended for production planning; the official determination of alcohol quantity is made according to the authority's instructions and with approved instruments.</p>`
 };
+
+// ---------- sugar determination work instruction ----------
+const SGUIDE={fi: '<p>Tarvitset: Anton Paar DMA 35, kaksi 100 ml:n mittapulloa, laboratorion tislauslaitteiston (sähkölämmitys, ei avotulta), tislattua vettä, kiehumakiviä ja 20 °C:n vesihauteen. Tee määritys kahtena rinnakkaisena.</p>\n<h3>Tuote ja tisle (suositus)</h3>\n<ol>\n<li><b>Mittaa tuote.</b> Temperoi tuote 20 °C:een ja mittaa sen tiheys DMA 35:n tiheystilassa (g/cm³). Kirjaa lukema kenttään <i>Tuotteen tiheys</i>. Jos sokeria on vähän (tuote on vettä kevyempää), voit mitata myös alkoholitilassa (% v/v) ja valita <i>DMA % vol</i>; likööreissä tämä ei toimi, koska tuote on vettä raskaampaa. Huuhtele mittari tislatulla vedellä. Jos tuotteessa on hiilidioksidia, poista se ensin.</li>\n<li><b>Ota näyte.</b> Täytä mittapullo tuotteella merkkiin 20 °C:ssa ja kaada tislauspulloon. Huuhtele mittapullo kahdesti noin 10 ml:lla tislattua vettä ja lisää huuhteluvedet tislauspulloon. Lisää muutama kiehumakivi.</li>\n<li><b>Valmistele vastaanotin.</b> Laita samaan mittapulloon noin 10 ml tislattua vettä ja aseta se jäähdyttimen alle niin, että jäähdyttimen pää on veden pinnan alla. Pidä vastaanotin kylmänä.</li>\n<li><b>Tislaa.</b> Tislaa, kunnes mittapullossa on noin kolme neljäsosaa alkuperäisestä tilavuudesta. Alkoholi tislautuu tislauksen alussa.</li>\n<li><b>Mittaa tisle.</b> Temperoi tisle 20 °C:een, täytä merkkiin tislatulla vedellä ja sekoita. Mittaa DMA 35:n alkoholitilassa ja kirjaa lukema kenttään <i>Tisleen vahvuus</i>. Tämä on tuotteen todellinen vahvuus.</li>\n<li><b>Lue tulos.</b> Laskuri antaa sokeripitoisuuden (g/l). Jos rinnakkaiset eroavat yli 5 g/l, toista määritys.</li>\n</ol>\n<h3>Vaihtoehto: tislausjäännös</h3>\n<p>Kun tislaus on valmis, anna tislauspullon jäähtyä. Siirrä jäännös toiseen 100 ml:n mittapulloon ja huuhtele tislauspullo pienillä vesimäärillä samaan mittapulloon. Temperoi 20 °C:een, täytä merkkiin ja sekoita. Mittaa tiheys DMA 35:n tiheystilassa 20 °C:ssa (tai °Brix-tilassa, jos mittarissa on sokerimenetelmä) ja valitse tila <i>Tislausjäännös</i>. Tämä on hyvä tarkistus tuote ja tisle -tavalle. Väkevissä ja makeissa tuotteissa (yli noin 35 % ja yli 100 g/l) jäännöksen mittaus on tarkempi, koska siinä ei tarvita Tabarién kaavaa, joka voi aliarvioida sokeria muutamalla prosentilla.</p>\n<h3>Huomioitavaa</h3>\n<ul>\n<li>Tulos on kokonaiskuiva-aine sakkaroosina: se sisältää kaikki liuenneet aineet, myös uutteet, värin ja hapot. Makeutetussa tuotteessa sokeri on yleensä valtaosa.</li>\n<li>Lainsäädännön sokeripitoisuus (invertsokerina) ja yksittäiset sokerit määritetään laboratoriossa (entsymaattisesti tai HPLC:llä).</li>\n<li>Käytä samaa mittaria sekä tuotteelle että tisleelle; silloin mittarin oma virhe kumoutuu suurelta osin.</li>\n<li>Laskenta: alkoholittoman jäännöksen suhteellinen tiheys dr = ds − da + 1 (Tabarién kaava), ja sokeri luetaan Plato-taulukosta (OIV-MA-BS-10).</li>\n</ul>', sv: '<p>Du behöver: Anton Paar DMA 35, två mätkolvar på 100 ml, laboratoriedestillationsutrustning (elvärme, ingen öppen låga), destillerat vatten, kokstenar och ett vattenbad på 20 °C. Gör bestämningen dubbelt.</p>\n<h3>Produkt och destillat (rekommenderas)</h3>\n<ol>\n<li><b>Mät produkten.</b> Temperera produkten till 20 °C och mät dess densitet i DMA 35:s densitetsläge (g/cm³). För in avläsningen i fältet <i>Produktens densitet</i>. Om det finns lite socker (produkten är lättare än vatten) kan du också mäta i alkoholläget (% v/v) och välja <i>DMA % vol</i>; för likörer fungerar det inte, eftersom produkten är tyngre än vatten. Skölj mätaren med destillerat vatten. Om produkten innehåller koldioxid, avlägsna den först.</li>\n<li><b>Ta provet.</b> Fyll mätkolven med produkten till märket vid 20 °C och häll den i destillationskolven. Skölj mätkolven två gånger med cirka 10 ml destillerat vatten och tillsätt sköljvattnet i destillationskolven. Tillsätt några kokstenar.</li>\n<li><b>Förbered mottagaren.</b> Häll cirka 10 ml destillerat vatten i samma mätkolv och placera den under kylaren så att kylarens ände är under vattenytan. Håll mottagaren kall.</li>\n<li><b>Destillera.</b> Destillera tills mätkolven innehåller cirka tre fjärdedelar av den ursprungliga volymen. Alkoholen destilleras över i början.</li>\n<li><b>Mät destillatet.</b> Temperera destillatet till 20 °C, fyll till märket med destillerat vatten och blanda. Mät i DMA 35:s alkoholläge och för in avläsningen i fältet <i>Destillatets styrka</i>. Detta är produktens verkliga styrka.</li>\n<li><b>Läs resultatet.</b> Kalkylatorn ger sockerhalten (g/l). Om parallellproverna skiljer sig mer än 5 g/l, upprepa bestämningen.</li>\n</ol>\n<h3>Alternativ: destillationsrest</h3>\n<p>När destillationen är klar, låt destillationskolven svalna. För över resten till en andra mätkolv på 100 ml och skölj destillationskolven med små mängder vatten ner i samma mätkolv. Temperera till 20 °C, fyll till märket och blanda. Mät densiteten i DMA 35:s densitetsläge vid 20 °C (eller i °Brix-läge om mätaren har en sockermetod) och välj läget <i>Destillationsrest</i>. Det är en bra kontroll av metoden produkt och destillat. I starka och söta produkter (över cirka 35 % och över 100 g/l) är mätningen av resten noggrannare, eftersom den inte behöver Tabariés formel, som kan underskatta sockret med några procent.</p>\n<h3>Att observera</h3>\n<ul>\n<li>Resultatet är totalt torrextrakt som sackaros: det omfattar alla lösta ämnen, även extrakt, färg och syror. I en sötad produkt utgör sockret oftast huvuddelen.</li>\n<li>Den lagstadgade sockerhalten (som invertsocker) och enskilda sockerarter bestäms i laboratorium (enzymatiskt eller med HPLC).</li>\n<li>Använd samma mätare för både produkten och destillatet; då tar mätarens eget fel till stor del ut sig självt.</li>\n<li>Beräkning: restens relativa densitet dr = ds − da + 1 (Tabariés formel), och sockret avläses i Platotabellen (OIV-MA-BS-10).</li>\n</ul>', en: "<p>You need: Anton Paar DMA 35, two 100 ml volumetric flasks, laboratory distillation apparatus (electric heating, no open flame), distilled water, boiling chips and a 20 °C water bath. Run the determination in duplicate.</p>\n<h3>Product and distillate (recommended)</h3>\n<ol>\n<li><b>Measure the product.</b> Bring the product to 20 °C and measure its density in DMA 35 density mode (g/cm³). Enter the reading in <i>Product density</i>. If there is little sugar (the product is lighter than water) you can also measure in alcohol mode (% v/v) and choose <i>DMA % vol</i>; for liqueurs this does not work, as the product is heavier than water. Rinse the meter with distilled water. If the product contains carbon dioxide, remove it first.</li>\n<li><b>Take the sample.</b> Fill the volumetric flask with the product to the mark at 20 °C and pour it into the distillation flask. Rinse the volumetric flask twice with about 10 ml of distilled water and add the rinsings to the distillation flask. Add a few boiling chips.</li>\n<li><b>Prepare the receiver.</b> Put about 10 ml of distilled water in the same volumetric flask and place it under the condenser so that the end of the condenser is below the water surface. Keep the receiver cold.</li>\n<li><b>Distil.</b> Distil until the volumetric flask holds about three quarters of the original volume. The alcohol distils over at the start.</li>\n<li><b>Measure the distillate.</b> Bring the distillate to 20 °C, fill to the mark with distilled water and mix. Measure in DMA 35 alcohol mode and enter the reading in <i>Distillate strength</i>. This is the product's true strength.</li>\n<li><b>Read the result.</b> The calculator gives the sugar content (g/l). If duplicates differ by more than 5 g/l, repeat the determination.</li>\n</ol>\n<h3>Alternative: distillation residue</h3>\n<p>When the distillation is finished, let the distillation flask cool. Transfer the residue to a second 100 ml volumetric flask and rinse the distillation flask with small amounts of water into the same flask. Bring to 20 °C, fill to the mark and mix. Measure the density in DMA 35 density mode at 20 °C (or in °Brix mode if the meter has a sugar method) and choose <i>Distillation residue</i>. This is a good check on the product and distillate method. For strong and sweet products (above about 35 % and above 100 g/l) measuring the residue is more accurate, as it does not need Tabarié's formula, which can underestimate the sugar by a few percent.</p>\n<h3>Note</h3>\n<ul>\n<li>The result is total dry extract as sucrose: it includes all dissolved matter, also extracts, colour and acids. In a sweetened product sugar is usually most of it.</li>\n<li>The legal sugar content (as invert sugar) and individual sugars are determined in a laboratory (enzymatically or by HPLC).</li>\n<li>Use the same meter for both the product and the distillate; the meter's own error then largely cancels out.</li>\n<li>Calculation: relative density of the alcohol-free residue dr = ds − da + 1 (Tabarié's formula), and the sugar is read from the Plato table (OIV-MA-BS-10).</li>\n</ul>"};
 
 // ---------- helpers ----------
 const $=s=>document.querySelector(s);
@@ -483,7 +509,8 @@ const t=(k,...a)=>{let s=T[S.lang][k];if(s==null){missing.add(S.lang+':'+k);s=T.
 const fmt=(x,d=2)=>isFinite(x)?x.toLocaleString(LOC[S.lang],{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
 const D={mxMode:'known',mxStr:'v20',vfUnit:'kg',vfDev:'el',rdMode:'kg',
  aN:'Erä A',aV:'62',aQ:'400',aU:'kg',aT:'20',bN:'Erä B',bV:'40',bQ:'250',bU:'kg',bT:'20',aS:'0',bS:'0',vfS:'',tV:'46,3',tQ:'1000',
- vfR:'',vfQ:'100',vfV:'45',vfT:'15',rdV:'60',rdTs:'20',rdTw:'15',rdTg:'40',rdQ:'100'};
+ vfR:'',vfQ:'100',vfV:'45',vfT:'15',rdV:'60',rdTs:'20',rdTw:'15',rdTg:'40',rdQ:'100',
+ sgMode:'dist',sgPU:'d',sgRU:'d',sgP:'1,0257',sgD:'25,0',sgR:''};
 for(const k in D)if(S[k]==null)S[k]=D[k];
 if(!Array.isArray(S.comps)){S.comps=[{n:S.aN,v:S.aV,t:S.aT,s:S.aS,q:S.aQ,u:S.aU},{n:S.bN,v:S.bV,t:S.bT,s:S.bS,q:S.bQ,u:S.bU}];
   if(S.mxMode==='findB'){S.mxMode='solve';S.solveI=1}else if(S.mxMode==='both'){S.mxMode='solve';S.solveI=1}}
@@ -498,7 +525,7 @@ const field=(id,label,unit,extra='')=>`<div><label class="lbl" for="${id}">${lab
 const tfield=(id,label)=>`<label class="lbl" for="${id}">${label}</label><div class="f"><input id="${id}" data-k="${id}" autocomplete="off" value="${esc(S[id])}"></div>`;
 // kv items: [key, value, highlight]; the label comes from the dictionary, data-key stays the same in every language
 const kv=items=>`<div class="kv">${items.map(([k,v,h])=>`<div class="${h?'hl':''}" data-key="${k}"><b>${v}</b><span>${t(k)}</span></div>`).join('')}</div>`;
-const segs=['mxMode','mxStr','vfUnit','vfDev','rdMode','lang'];
+const segs=['mxMode','mxStr','vfUnit','vfDev','rdMode','sgMode','lang'];
 const paintSeg=id=>{for(const b of $('#'+id).children)b.setAttribute('aria-pressed',b.dataset.m===S[id])};
 let copyText={};
 const copyBtn=k=>`<button class="copy" data-copy="${k}">${t('copy')}</button>`;
@@ -644,6 +671,49 @@ function rdCalc(){const out=$('#rdRes'),md=S.rdMode,v=num(S.rdV),g=num(S.rdTg),t
   <p class="note">${md==='kg'?t('rdTempW',fmt(tw,1)):t('rdTemps',fmt(tw,1),fmt(ts,1))}</p>${copyBtn('rd')}`;
   copyText.rd=`${t('cpRd')} ${fmt(v)} % → ${fmt(g)} %: ${t('cpSpirit')} ${fmt(spirit)} ${su}${md==='kg'?'':` (${fmt(ts,1)} °C)`} + ${t('cpWaterL')} ${fmt(Vw)} l / ${fmt(kgw)} kg (${fmt(tw,1)} °C) = ${fmt(V)} l 20 °C`}
 
+// ---------- Sugar determination (OIV-MA-BS-10: Tabarié + Plato table) ----------
+const RW20=0.998203;
+// Plato table as in OIV-MA-BS-10: relative density 20/20 of the alcohol-free residue -> g/l sucrose.
+// ASBC Plato polynomial; factor 1.0009 matches the OIV table within 0.1 g/l (checked 1.001–1.015 and 1.130–1.139).
+const platoP=sg=>-616.868+1111.14*sg-630.272*sg*sg+135.997*sg*sg*sg;
+const sugarGL=dr=>dr<=1?0:platoP(dr)/100*dr*RW20*1000*1.0009;
+const sgFromBrix=bx=>bis(x=>platoP(1+x*0.25),bx)*0.25+1; // °Brix -> relative density
+function sgInputs(){const m=S.sgMode;
+  const seg=(id,opts)=>`<div class="seg" id="${id}">${opts.map(([v,k])=>`<button data-m="${v}" aria-pressed="${S[id]===v}">${t(k)}</button>`).join('')}</div>`;
+  $('#sgIn').innerHTML=m==='dist'?`<h3>${t('inputs')}</h3><span class="lbl">${t('sgProdAs')}</span>${seg('sgPU',[['v','sgPUv'],['d','sgPUd']])}
+    <div class="two">${field('sgP',S.sgPU==='v'?t('sgProdV'):t('sgProdD'),S.sgPU==='v'?'% vol':'g/cm³')}${field('sgD',t('sgDist'),'% vol')}</div>
+    <p class="note">${S.sgPU==='v'?t('sgNoteV'):t('sgNoteD')}</p>`
+   :`<h3>${t('inputs')}</h3><span class="lbl">${t('sgResAs')}</span>${seg('sgRU',[['d','sgPUd'],['bx','sgRUbx']])}
+    ${field('sgR',S.sgRU==='bx'?t('sgResBx'):t('sgResD'),S.sgRU==='bx'?'°Bx':'g/cm³')}<p class="note">${t('sgNoteRes')}</p>`}
+function sgCalc(){const out=$('#sgRes'),m=S.sgMode;
+  const dens=x=>x>100?x/1000:x; // kg/m³ is accepted too
+  const warn=(k,txt)=>{out.innerHTML=`<p class="note warn" data-msg="${k}">${esc(txt)}</p>`};
+  let dr,tr=NaN,ap=NaN,rv=NaN;
+  if(m==='dist'){
+    const fe=firstErr([chkF('sgP',S.sgPU==='v'?{min:0,max:100,msg:t('eRangeV')}:{min:0.8,max:1400,msg:t('sgEDens')}),chkF('sgD',{min:0,minEx:1,max:VMAX,msg:t('eMaxV',fmt(VMAX,1))})]);
+    if(fe)return warn('eField',fe);
+    tr=num(S.sgD);const p=num(S.sgP);
+    if(S.sgPU==='v'&&p<=0.05)return warn('sgEZero',t('sgEZero'));
+    rv=S.sgPU==='v'?rho(mfrac(p),20):dens(p);
+    if(S.sgPU==='d'&&!(rv>=0.8&&rv<=1.4)){const el=document.getElementById('sgP');el.setAttribute('aria-invalid','true');el.parentElement.classList.add('bad');return warn('eField',t('sgEDens'))}
+    const ra=rho(mfrac(tr),20);ap=rv<=rho(0,20)&&rv>=rho(1,20)?vol(bis(x=>rho(x,20),rv)):NaN;
+    dr=rv/RW20-ra/RW20+1;
+    if(dr<1-0.0005)return warn('sgENeg',t('sgENeg'));
+  }else{
+    const fe=firstErr([chkF('sgR',S.sgRU==='bx'?{min:0,max:60,msg:t('sgEBx')}:{min:0.99,max:1300,msg:t('sgEDens')})]);
+    if(fe)return warn('eField',fe);
+    const x=num(S.sgR);
+    if(S.sgRU==='bx')dr=sgFromBrix(x);
+    else{const d=dens(x);if(!(d>=0.99&&d<=1.3)){const el=document.getElementById('sgR');el.setAttribute('aria-invalid','true');el.parentElement.classList.add('bad');return warn('eField',t('sgEDens'))}dr=d/RW20}
+  }
+  if(dr>1.2)return warn('sgEHigh',t('sgEHigh'));
+  const g=sugarGL(dr),bx=Math.max(0,platoP(Math.max(dr,1)));
+  out.innerHTML=`<h2>${t('res')}</h2><div class="big" data-big="sugar" data-g="${g}">${fmt(g,1)} <small>${t('sgUnit')}</small></div>
+  ${kv([['kSgDr',fmt(dr,4),1],...(m==='dist'?[['kSgTrue',fmt(tr)+' % vol',1],...(isFinite(ap)?[['kSgApp',fmt(ap)+' % vol'],['kSgObs',fmt(tr-ap)+' % vol']]:[])]:[]),['kSgBx',fmt(bx,2)+' °Bx']])}
+  ${m==='dist'&&tr>=35&&g>=100?`<p class="note" data-hint="res">${t('sgHintRes')}</p>`:''}<p class="note">${t('sgResNote')}</p>${copyBtn('sg')}`;
+  copyText.sg=`${t('sgTitle')}: ${fmt(g,1)} ${t('sgUnit')}${m==='dist'?` · ${t('kSgTrue')} ${fmt(tr)} % vol${isFinite(ap)?` · ${t('kSgApp')} ${fmt(ap)} % vol`:''}`:''} · ${t('kSgDr')} ${fmt(dr,4)} (OIV-MA-BS-10)`;
+}
+
 // ---------- Help tab with live check tables ----------
 function helpRender(){
   $('#help').innerHTML=HELP[S.lang];
@@ -672,11 +742,12 @@ function applyLang(){
   document.documentElement.lang=S.lang;document.title=t('title');
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
   for(const el of document.querySelectorAll('[data-t-aria]'))el.setAttribute('aria-label',t(el.dataset.tAria));
+  {const g=$('#sgGuide');if(g)g.innerHTML=SGUIDE[S.lang]}
   helpRender();
 }
 
 // ---------- wiring ----------
-const views={sekoitus:[mxInputs,mxCalc],tarkastus:[vfInputs,vfCalc],laimennus:[rdInputs,rdCalc],ohje:[()=>{},()=>{}]};
+const views={sekoitus:[mxInputs,mxCalc],tarkastus:[vfInputs,vfCalc],laimennus:[rdInputs,rdCalc],sokeri:[sgInputs,sgCalc],ohje:[()=>{},()=>{}]};
 function route(){let v=location.hash.slice(1);if(!views[v])v='sekoitus';
   for(const s of document.querySelectorAll('section[data-v]'))s.classList.toggle('on',s.dataset.v===v);
   for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
@@ -702,7 +773,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[
   const mm=/^c(\d+)_(\w)$/.exec(k);if(mm)S.comps[+mm[1]][mm[2]]=e.target.value;
   if(k==='tQ2'){if(S.mxMode==='dilute')S.dQ=e.target.value;else S.tQ=e.target.value}
   save();cur()[1]()});
-window.__alk={num,rho,vol,mfrac,liq,mixN,solveMass,toMassL,fromMassL,dens,WATER,t,T,missing,applyLang};
+window.__alk={num,rho,vol,mfrac,liq,mixN,solveMass,toMassL,fromMassL,dens,WATER,t,T,missing,applyLang,sugarGL,platoP,sgFromBrix,fromEl};
 window.__t=t;window.__helpRender=helpRender;
 addEventListener('hashchange',route);
 // Phone: a bar at the bottom shows the main result while the result card is off screen

@@ -1,5 +1,5 @@
 ALKOHOLILASKURI – puhelinsovellus (PWA)
-Versio 2026-12-12g
+Versio 2026-12-14h
 Kielet: suomi, ruotsi ja englanti. Kieli valitaan oikeasta yläkulmasta (FI / SV / EN);
 oletuksena on puhelimen kieli.
 Oletuksena elektroninen mittaus (esim. Anton Paar DMA 35) ja määrät kiloina.
